@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Café Sencillo</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8f5ef;
+    color: #33271f;
+}
+
+header {
+    background: #30231c;
+    color: white;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+}
+
+.portada {
+    min-height: 390px;
+    background:
+    linear-gradient(#0006, #0006),
+    url("https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1400")
+    center/cover;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 10%;
+}
+
+.portada h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.portada p {
+    font-size: 18px;
+    max-width: 450px;
+    line-height: 1.6;
+}
+
+.boton {
+    display: inline-block;
+    background: #bd9569;
+    color: white;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 5px;
+    margin-top: 22px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.seccion {
+    padding: 55px 8%;
+    text-align: center;
+}
+
+.seccion h2 {
+    font-size: 30px;
+    color: #65432f;
+    margin-bottom: 12px;
+}
+
+.descripcion {
+    color: #897b70;
+    margin-bottom: 30px;
+}
+
+.productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.tarjeta {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px #00000012;
+    text-align: left;
+    padding-bottom: 20px;
+}
+
+.tarjeta img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.tarjeta h3 {
+    margin: 18px 18px 8px;
+}
+
+.tarjeta p {
+    margin: 0 18px;
+    color: #88796d;
+}
+
+.precio {
+    color: #956b45 !important;
+    font-weight: bold;
+    margin-top: 12px !important;
+    font-size: 19px;
+}
+
+.tarjeta input {
+    width: 65px;
+    padding: 9px;
+    margin: 15px 18px 0;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.tarjeta button {
+    margin-left: 5px;
+    padding: 10px 13px;
+    background: #65432f;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.carrito {
+    background: white;
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 28px;
+    border-radius: 12px;
+    box-shadow: 0 5px 18px #00000012;
+    text-align: left;
+}
+
+.carrito h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.linea {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 23px;
+    font-weight: bold;
+    margin-top: 22px;
+    color: #65432f;
+}
+
+.botones {
+    display: flex;
+    gap: 10px;
+}
+
+.botones button {
+    flex: 1;
+}
+
+footer {
+    background: #30231c;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    margin-top: 60px;
+}
+
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 8px;
+    }
+
+    .portada h1 {
+        font-size: 35px;
+    }
+
+    .botones {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">☕ CAFÉ SENCILLO</div>
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#menu">Menú</a>
+        <a href="#pedido">Mi pedido</a>
+    </nav>
+</header>
+
+<section class="portada" id="inicio">
+    <h1>Un café, un buen momento.</h1>
+    <p>
+        Disfruta de productos deliciosos y de una experiencia
+        sencilla en nuestra cafetería.
+    </p>
+    <a href="#menu" class="boton">Ver nuestro menú</a>
+</section>
+
+<section class="seccion" id="menu">
+    <h2>Nuestro menú</h2>
+    <p class="descripcion">
+        Elige tus favoritos y prepara tu pedido.
+    </p>
+
+    <div class="productos">
+
+        <div class="tarjeta">
+            <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=600"
+     alt="Torta preparada">
+            <h3>Torta especial</h3>
+            <p>Deliciosa torta para disfrutar.</p>
+            <p class="precio">$30.00 MXN</p>
+            <input type="number" id="tortas" min="0" value="0">
+            <button onclick="agregarPedido()">Agregar</button>
+        </div>
+
+        <div class="tarjeta">
+            <img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=600"
+                 alt="Jugo natural">
+            <h3>Jugo natural</h3>
+            <p>Una bebida fresca y deliciosa.</p>
+            <p class="precio">$15.00 MXN</p>
+            <input type="number" id="jugos" min="0" value="0">
+            <button onclick="agregarPedido()">Agregar</button>
+        </div>
+
+    </div>
+</section>
+
+<section class="seccion" id="pedido">
+    <div class="carrito">
+        <h2>Mi pedido 🛒</h2>
+
+        <div id="detalle">
+            <p>Tu carrito está vacío.</p>
+        </div>
+
+        <div class="total">
+            <span>Total:</span>
+            <span id="total">$0.00</span>
+        </div>
+
+        <div class="botones">
+            <button class="boton" onclick="confirmar()">
+                Confirmar pedido
+            </button>
+
+            <button class="boton" onclick="limpiar()">
+                Vaciar carrito
+            </button>
+        </div>
+
+        <p id="mensaje" style="text-align:center; margin-top:20px;"></p>
+    </div>
+</section>
+
+<footer>
+    <h3>CAFÉ SENCILLO</h3>
+    <p>Gracias por visitarnos. ¡Esperamos verte pronto!</p>
+    <p>© 2026 Café Sencillo</p>
+</footer>
+
+<script>
+
+let carrito = {
+    tortas: 0,
+    jugos: 0
+};
+
+function agregarPedido() {
+
+    let tortas = Number(document.getElementById("tortas").value);
+    let jugos = Number(document.getElementById("jugos").value);
+
+    if (!Number.isInteger(tortas) ||
+        !Number.isInteger(jugos) ||
+        tortas < 0 || jugos < 0) {
+        alert("Ingresa cantidades válidas.");
+        return;
+    }
+
+    carrito.tortas = tortas;
+    carrito.jugos = jugos;
+
+    actualizarCarrito();
+
+    document.getElementById("mensaje").innerHTML =
+        "Productos agregados correctamente.";
+}
+
+function actualizarCarrito() {
+
+    let subtotalTortas = carrito.tortas * 30;
+    let subtotalJugos = carrito.jugos * 15;
+
+    let total = subtotalTortas + subtotalJugos;
+
+    let detalle = "";
+
+    if (carrito.tortas > 0) {
+        detalle += `
+        <div class="linea">
+            <span>${carrito.tortas} Torta(s)</span>
+            <span>$${subtotalTortas.toFixed(2)}</span>
+        </div>`;
+    }
+
+    if (carrito.jugos > 0) {
+        detalle += `
+        <div class="linea">
+            <span>${carrito.jugos} Jugo(s)</span>
+            <span>$${subtotalJugos.toFixed(2)}</span>
+        </div>`;
+    }
+
+    if (total === 0) {
+        detalle = "<p>Tu carrito está vacío.</p>";
+    }
+
+    document.getElementById("detalle").innerHTML = detalle;
+
+    document.getElementById("total").innerHTML =
+        "$" + total.toFixed(2);
+}
+
+function confirmar() {
+
+    let total = carrito.tortas * 30 +
+                carrito.jugos * 15;
+
+    if (total === 0) {
+        alert("Primero agrega productos a tu pedido.");
+        return;
+    }
+
+    document.getElementById("mensaje").innerHTML =
+        "¡Pedido confirmado! Gracias por tu compra. ☕";
+}
+
+function limpiar() {
+
+    carrito.tortas = 0;
+    carrito.jugos = 0;
+
+    document.getElementById("tortas").value = 0;
+    document.getElementById("jugos").value = 0;
+    document.getElementById("mensaje").innerHTML = "";
+
+    actualizarCarrito();
+}
+
+actualizarCarrito();
+
+</script>
+
+</body>
+</html>
+
